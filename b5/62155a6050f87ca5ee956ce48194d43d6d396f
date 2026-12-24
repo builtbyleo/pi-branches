@@ -1,0 +1,18 @@
+README.md
+  h_7bf770442c5f55 1-32
+extensions/branches.ts
+  h_7bf770442c5f55 1-352
+package.json
+  h_7bf770442c5f55 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b562155a6050f87ca5ee956ce48194d43d6d396f",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
