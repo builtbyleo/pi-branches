@@ -1,0 +1,18 @@
+{
+  "name": "pi-branches",
+  "version": "0.1.0",
+  "description": "A minimal alternative to /tree for the pi coding agent",
+  "keywords": ["pi-package", "pi-extension"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/builtbyleo/pi-branches.git"
+  },
+  "files": ["extensions", "README.md"],
+  "pi": {
+    "extensions": ["./extensions/branches.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
