@@ -6,6 +6,8 @@
 
 <p align="center">
   Browse and switch branches in your current <a href="https://github.com/earendil-works/pi">pi</a> session.
+  <br />
+  An alternative to <code>/tree</code> for sessions with lots of forks.
 </p>
 
 ![The branch list on the left and a preview of the selected conversation on the right](https://raw.githubusercontent.com/builtbyleo/pi-branches/main/assets/screenshot.png)
