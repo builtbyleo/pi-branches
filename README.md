@@ -1,51 +1,60 @@
-# pi-branches
+<h1 align="center">
+  <img src="assets/logo.svg" width="64" height="64" alt="" />
+  <br />
+  pi-branches
+</h1>
 
-A minimal alternative to `/tree` for the [pi](https://github.com/earendil-works/pi) coding agent.
+<p align="center">
+  Browse and switch branches in your current <a href="https://github.com/earendil-works/pi">pi</a> session.
+</p>
 
-![Branches on the left, the selected conversation on the right](assets/screenshot.png)
-
-Forks on the left, the conversation on the right. No tool calls, and retrying a prompt doesn't nest any deeper.
-
-- `●` is the branch you're on.
-- `↩` is where you last jumped from. Press `b` to go back.
+![The branch list on the left and a preview of the selected conversation on the right](assets/screenshot.png)
 
 ## Install
 
-```bash
+```sh
 pi install git:github.com/builtbyleo/pi-branches
 ```
 
-Then run `/reload` and open it with `/branches`.
+Run `/reload` in pi, then open `/branches`.
 
-## Keys
+## Navigation
 
-| Key               | Action                                                                         |
-| ----------------- | ------------------------------------------------------------------------------ |
-| `↑` `↓` / `j` `k` | Move                                                                           |
-| `tab`             | Switch side                                                                    |
-| `enter`           | Continue from the selected branch or reply, or edit and retry your own message |
-| `b`               | Jump back to where you last jumped from                                        |
-| `e`               | Go to the end of the conversation                                              |
-| `/`               | Search every branch                                                            |
-| `r`               | Name a branch                                                                  |
-| `esc`             | Clear search, or close                                                         |
+The branch with the latest message comes first. `●` marks your branch and `↩` where you jumped from.
 
-## Good to know
+| Key                     | Action                                     |
+| ----------------------- | ------------------------------------------ |
+| `↑` `↓` or `k` `j`      | Move up or down                            |
+| `tab`                   | Switch panes                               |
+| `enter`                 | Continue from the selected branch or reply |
+| `enter` on your message | Put it back in the editor                  |
+| `/`                     | Search all branches                        |
+| `b`                     | Jump back to `↩`                           |
+| `e`                     | Go to the end of the conversation          |
+| `r`                     | Rename a branch                            |
+| `esc`                   | Clear search or close `/branches`          |
 
-- It shows forks made inside the current session. `/fork` creates a separate session, so those are in `/resume`.
-- The branch with the latest message is at the top, with the others under it.
-- Jumping asks whether to summarize the branch you leave: no summary, a summary, or one with your own prompt, like `/tree`. Set `branchSummary.skipPrompt` to `true` in pi's settings to skip the question.
-- `↩` also follows jumps made with `/tree`. It's forgotten when you close or reload pi.
+<details>
+<summary>Jumps and summaries</summary>
 
-## Development
+`b` also works after a jump with `/tree`. Reloading or quitting pi clears `↩`.
 
-```bash
+When you jump, pi can summarize the branch you're leaving using its default prompt or one you write. To skip summaries, set `branchSummary.skipPrompt` to `true` in pi's settings.
+
+`/fork` creates a separate session. Open it with `/resume`.
+
+</details>
+
+<details>
+<summary>Development</summary>
+
+```sh
 npm install
-pi -e .         # try it without installing
-npm run check   # format, lint and types
-npm run fix     # format and autofix
+pi -e .         # try the local extension
+npm run check   # check formatting, lint and types
+npm run fix     # format and apply lint fixes
 ```
 
-## License
+</details>
 
-[MIT](LICENSE)
+[MIT License](LICENSE)
