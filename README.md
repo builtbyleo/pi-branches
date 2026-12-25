@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/logo.svg" width="64" height="64" alt="" />
+  <img src="https://raw.githubusercontent.com/builtbyleo/pi-branches/main/assets/logo.svg" width="64" height="64" alt="" />
   <br />
   pi-branches
 </h1>
@@ -8,12 +8,20 @@
   Browse and switch branches in your current <a href="https://github.com/earendil-works/pi">pi</a> session.
 </p>
 
-![The branch list on the left and a preview of the selected conversation on the right](assets/screenshot.png)
+![The branch list on the left and a preview of the selected conversation on the right](https://raw.githubusercontent.com/builtbyleo/pi-branches/main/assets/screenshot.png)
 
 ## Install
 
+Install from GitHub:
+
 ```sh
 pi install git:github.com/builtbyleo/pi-branches
+```
+
+For releases published to npm:
+
+```sh
+pi install npm:pi-branches
 ```
 
 Run `/reload` in pi, then open `/branches`.
@@ -49,7 +57,7 @@ When you jump, pi can summarize the branch you're leaving using its default prom
 <summary>Development</summary>
 
 ```sh
-npm install
+npm ci
 pi -e .         # try the local extension
 npm run check   # check formatting, lint and types
 npm run fix     # format and apply lint fixes
@@ -57,4 +65,32 @@ npm run fix     # format and apply lint fixes
 
 </details>
 
-[MIT License](LICENSE)
+<details>
+<summary>Releasing</summary>
+
+For the first release only, publish from a clean checkout of `main`:
+
+```sh
+npm ci
+npm login
+npm publish
+```
+
+Once the package exists, enable [trusted publishing](https://docs.npmjs.com/trusted-publishers/) with npm 11.15 or newer:
+
+```sh
+npm trust github pi-branches --repo builtbyleo/pi-branches --file release.yml --allow-publish
+```
+
+For the next release, run these commands on `main`:
+
+```sh
+npm version patch
+git push --follow-tags origin main
+```
+
+Use `minor` or `major` for larger changes. A tag like `v0.1.1` must match the version in `package.json`. Once CI passes, GitHub Actions publishes to npm and creates a GitHub release.
+
+</details>
+
+[MIT License](https://github.com/builtbyleo/pi-branches/blob/main/LICENSE)

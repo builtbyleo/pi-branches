@@ -1,7 +1,7 @@
 {
   "name": "pi-branches",
   "version": "0.1.0",
-  "description": "A minimal alternative to /tree for the pi coding agent",
+  "description": "Browse and switch branches in your current pi session with /branches",
   "keywords": [
     "pi-extension",
     "pi-package"
@@ -20,7 +20,8 @@
   "type": "module",
   "scripts": {
     "check": "oxfmt --check && oxlint --deny-warnings && tsc",
-    "fix": "oxfmt && oxlint --fix"
+    "fix": "oxfmt && oxlint --fix",
+    "prepublishOnly": "npm run check"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "^1.11.0",
