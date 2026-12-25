@@ -2,17 +2,41 @@
   "name": "pi-branches",
   "version": "0.1.0",
   "description": "A minimal alternative to /tree for the pi coding agent",
-  "keywords": ["pi-package", "pi-extension"],
+  "keywords": [
+    "pi-extension",
+    "pi-package"
+  ],
+  "homepage": "https://github.com/builtbyleo/pi-branches#readme",
+  "bugs": "https://github.com/builtbyleo/pi-branches/issues",
+  "license": "MIT",
+  "author": "builtbyleo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/builtbyleo/pi-branches.git"
   },
-  "files": ["extensions", "README.md"],
-  "pi": {
-    "extensions": ["./extensions/branches.ts"]
+  "files": [
+    "extensions"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "oxfmt --check && oxlint --deny-warnings && tsc",
+    "fix": "oxfmt && oxlint --fix"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@earendil-works/pi-tui": "^1.11.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/branches.ts"
+    ],
+    "image": "https://raw.githubusercontent.com/builtbyleo/pi-branches/main/assets/screenshot.png"
   }
 }
