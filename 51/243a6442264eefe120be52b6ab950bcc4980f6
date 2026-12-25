@@ -1,0 +1,20 @@
+.github/workflows/ci.yml
+  h_7bf770442c5f55 1-25
+.github/workflows/release.yml
+  h_7bf770442c5f55 1-47
+README.md
+  h_7bf770442c5f55 2,11,15-16,21-26,60,68-96
+package.json
+  h_7bf770442c5f55 4,23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51243a6442264eefe120be52b6ab950bcc4980f6",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
